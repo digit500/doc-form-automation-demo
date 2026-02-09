@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document→Form Automation | United DigiArt Vision</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">UDV</div>
+                <div class="logo-text">
+                    <h1>United DigiArt Vision</h1>
+                    <p>Document→Form Automation</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Step 1: Upload Document -->
+            <section id="step-upload" class="step active">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2>Dokument hochladen</h2>
+                </div>
+                <div class="step-content">
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Klicken Sie hier oder ziehen Sie ein Dokument herein</p>
+                        <span class="upload-hint">PNG, JPG oder PDF bis 10MB</span>
+                        <input type="file" id="fileInput" accept="image/*,.pdf" hidden>
+                    </div>
+                    <div id="previewArea" class="preview-area hidden">
+                        <img id="previewImage" alt="Vorschau">
+                        <button class="btn-secondary" id="btnChangeImage">Anderes Dokument wählen</button>
+                    </div>
+                    <button class="btn-primary" id="btnAnalyze" disabled>Dokument analysieren</button>
+                </div>
+            </section>
+
+            <!-- Step 2: OCR Extraction -->
+            <section id="step-ocr" class="step">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2>Datenextraktion</h2>
+                </div>
+                <div class="step-content">
+                    <div class="processing" id="processing">
+                        <div class="spinner"></div>
+                        <p>OCR analysiert Dokument...</p>
+                    </div>
+                    <div id="extractedData" class="data-display hidden">
+                        <h3>Extrahierte Daten:</h3>
+                        <div class="data-grid" id="dataGrid"></div>
+                        <button class="btn-primary" id="btnGenerate">KI-Antwort generieren</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: AI Generation -->
+            <section id="step-ai" class="step">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h2>KI-Verarbeitung</h2>
+                </div>
+                <div class="step-content">
+                    <div class="processing" id="processing-ai">
+                        <div class="spinner"></div>
+                        <p>KI generiert Antwort...</p>
+                    </div>
+                    <div id="aiResponse" class="ai-response hidden">
+                        <h3>Generierte Antwort:</h3>
+                        <div class="response-box" id="responseBox"></div>
+                        <button class="btn-primary" id="btnFillForm">Formular automatisch ausfüllen</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Form Auto-Fill -->
+            <section id="step-form" class="step">
+                <div class="step-header">
+                    <span class="step-number">4</span>
+                    <h2>Formular ausfüllen</h2>
+                </div>
+                <div class="step-content">
+                    <form id="autoForm" class="auto-form">
+                        <div class="form-page active" id="formPage1">
+                            <h3>Persönliche Daten</h3>
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Adresse</label>
+                                <input type="text" id="address" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="birthdate">Geburtsdatum</label>
+                                <input type="text" id="birthdate" readonly>
+                            </div>
+                            <button type="button" class="btn-primary" id="btnNextPage">Weiter</button>
+                        </div>
+                        <div class="form-page" id="formPage2">
+                            <h3>Dokument-Details</h3>
+                            <div class="form-group">
+                                <label for="docNumber">Dokumentennummer</label>
+                                <input type="text" id="docNumber" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="issueDate">Ausstellungsdatum</label>
+                                <input type="text" id="issueDate" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="expiryDate">Ablaufdatum</label>
+                                <input type="text" id="expiryDate" readonly>
+                            </div>
+                            <button type="button" class="btn-secondary" id="btnPrevPage">Zurück</button>
+                            <button type="button" class="btn-primary" id="btnSubmitForm">Absenden</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Step 5: Confirmation -->
+            <section id="step-confirm" class="step">
+                <div class="step-header">
+                    <span class="step-number">5</span>
+                    <h2>Bestätigung</h2>
+                </div>
+                <div class="step-content">
+                    <div class="confirmation">
+                        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        <h3>Erfolgreich übermittelt!</h3>
+                        <p>Ihre Daten wurden automatisch verarbeitet und übermittelt.</p>
+                        <div class="summary" id="summary"></div>
+                        <button class="btn-primary" id="btnRestart">Neues Dokument verarbeiten</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
